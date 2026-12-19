@@ -1,0 +1,2 @@
+tests/cases/call.cbl:10:32: error: LK-A of PRICER (PIC 9(4)) is read as a number, but on every path here its bytes are not a valid value: last written by VALUE through WS-CODE at line 5 [invalid-data]
+tests/cases/call.cbl:12:39: error: LK-B of PRICER (PIC 9(4)) is read as a number, but on every path here its bytes are not a valid value: last written by VALUE through WS-PK at line 7 [invalid-data]

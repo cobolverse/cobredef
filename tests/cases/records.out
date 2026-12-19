@@ -1,0 +1,4 @@
+tests/cases/records.cbl:28:21: error: DTL-QTY (PIC 9(5)) is read as a number, but on every path here its bytes are not a valid value: last written by MOVE "WIDGETS" through HDR-NAME at line 26 [invalid-data]
+tests/cases/records.cbl:28:32: error: DTL-PRICE (PIC 9(4)) is read as a number, but on every path here its bytes are not a valid value: last written by MOVE "WIDGETS" through HDR-NAME at line 26 [invalid-data]
+tests/cases/records.cbl:30:17: error: DTL-QTY (PIC 9(5)) is read as a number, but on every path here its bytes are not a valid value: last written by MOVE "WIDGETS" through HDR-NAME at line 26 [invalid-data]
+tests/cases/records.cbl:31:16: error: WS-COPY (PIC 9(5)) is read as a number, but its bytes are a copy of a value that wasn't valid: MOVE DTL-QTY at line 30 [copied-invalid]

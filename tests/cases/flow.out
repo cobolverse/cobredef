@@ -1,0 +1,2 @@
+tests/cases/flow.cbl:13:16: error: WS-N (PIC S9(5)V99) is read as a number, but on every path here its bytes are not a valid value: last written by MOVE "ABCDEFG" through WS-X at line 26 [invalid-data]
+tests/cases/flow.cbl:23:20: warning: WS-N (PIC S9(5)V99) is read as a number, but its bytes may not be a valid value: last written by MOVE SPACE through WS-X at line 20 [may-be-invalid]
