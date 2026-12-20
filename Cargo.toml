@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2021"
 description = "A REDEFINES checker for COBOL: flags numeric reads of storage last written through a different view"
 license = "MIT"
-repository = "https://github.com/iladin/cobredef"
+repository = "https://github.com/cobolverse/cobredef"
 keywords = ["cobol", "redefines", "lint", "static-analysis"]
 
 [dependencies]
-cobfront = { git = "https://github.com/iladin/cobfront", rev = "7a55874", default-features = false }
+cobfront = { git = "https://github.com/cobolverse/cobfront", rev = "7a55874", default-features = false }

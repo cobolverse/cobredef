@@ -1,6 +1,6 @@
 # cobredef
 
-A REDEFINES checker for COBOL, built on [cobfront](https://github.com/iladin/cobfront).
+A REDEFINES checker for COBOL, built on [cobfront](https://github.com/cobolverse/cobfront).
 
 COBOL lets two items share bytes: `REDEFINES`, `01 X REDEFINES Y`, several records under
 one FD, and a CALL whose parameter is a different shape from the argument. Writing one view
