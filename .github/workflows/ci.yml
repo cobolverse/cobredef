@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@shared-ci
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
     with:
       name: test
       run: |
@@ -17,7 +17,7 @@ jobs:
   # Run 200 crustsmith programs with every checked read instrumented
   # (IF NOT x NUMERIC ...) under GnuCOBOL: no read may go bad unflagged.
   crustsmith:
-    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@shared-ci
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
     with:
       name: crustsmith
       gnucobol: true
