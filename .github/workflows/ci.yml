@@ -22,7 +22,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q gnucobol
       - run: cobc --version | head -1
       - run: cargo build --release
-      - run: git clone --depth 1 https://github.com/iladin/crustsmith /tmp/crustsmith
+      - run: git clone --depth 1 https://github.com/cobolverse/crustsmith /tmp/crustsmith
       - run: cargo build --release --manifest-path /tmp/crustsmith/Cargo.toml
       - name: ground truth (ourobol's narrow mix, seeds 1-200)
         run: |
