@@ -1,5 +1,7 @@
 # cobredef
 
+**[cobolverse.github.io/cobredef](https://cobolverse.github.io/cobredef/)**: check your own program in the page.
+
 A REDEFINES checker for COBOL, built on [cobfront](https://github.com/cobolverse/cobfront).
 
 COBOL lets two items share bytes: `REDEFINES`, `01 X REDEFINES Y`, several records under

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cobredef: a REDEFINES checker for COBOL</title>
+<meta name="description" content="Finds the numbers a COBOL program reads through a view whose bytes were last written as something else. Try it in the browser.">
+<meta property="og:title" content="cobredef: a REDEFINES checker for COBOL">
+<meta property="og:description" content="Finds numbers read from bytes that aren't numbers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23041a26'/><rect x='5' y='6' width='15' height='15' fill='none' stroke='%239be8ff' stroke-width='3'/><rect x='12' y='12' width='15' height='15' fill='none' stroke='%23ff7d86' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#live">Skip to the checker</a>
+<header class="wrap top">
+  <a class="name" href="./">cobredef</a>
+  <a class="opt" href="#live">Check a program</a>
+  <a class="opt" href="#proof">Is it right?</a>
+  <a href="https://github.com/cobolverse/cobredef">GitHub</a>
+</header>
+<main>
+<div class="wrap hero">
+  <h1>The bytes don't know what they are</h1>
+  <p class="lead">COBOL's <code>REDEFINES</code> lets two items share storage. Write one as text, read the other as a number, and nothing has to warn you. cobredef does.</p>
+  <div class="film">
+    <label for="four">Type up to four characters into <code>05 WS-TEXT PIC X(4).</code></label>
+    <input id="four" type="text" maxlength="4" value="42" autocomplete="off" spellcheck="false">
+    <div class="bytes" id="bytes" aria-label="The four bytes in hexadecimal"></div>
+    <ul class="views" id="views"></ul>
+  </div>
+</div>
+<section class="live" id="live">
+  <div class="wrap">
+    <h2>Check a program</h2>
+    <p>This is cobredef, running in the page. It follows every path through the program to each number read from shared bytes, and looks at every write that could have come before it. Choose a finding to see both.</p>
+    <p class="row"><label for="pick">Program</label> <select id="pick"></select></p>
+    <div class="cols">
+      <div class="pane"><header>prog.cbl <span class="right"><span class="read">&nbsp;read&nbsp;</span> <span class="wrote">&nbsp;written&nbsp;</span></span></header><div id="src"></div></div>
+      <div><p id="tally" role="status"></p><ul id="found"></ul></div>
+    </div>
+  </div>
+</section>
+<section id="proof">
+  <div class="wrap cols">
+    <div><h2>Is it right?</h2>
+      <p>A script puts <code>IF NOT (X IS NUMERIC)</code> in front of every read cobredef looks at, runs the program under GnuCOBOL, and compares what happened with what cobredef said.</p>
+      <p>Over 500 random programs in <a href="https://cobolverse.github.io/crustsmith/">crustsmith</a>'s narrow mix, every read that went bad had been reported, and every error whose line ran was real. A warning means a path where the bytes may be bad: about half of those went bad on the run. The <a href="https://github.com/cobolverse/cobredef#does-it-find-the-real-thing">full table</a> includes the seven reads it missed on a wider mix.</p>
+      <p>CI repeats this on 200 programs.</p></div>
+    <div><h2>Use it</h2>
+      <div class="pane"><pre>cargo install --git https://github.com/cobolverse/cobredef
+cobredef prog.cbl
+cobredef -I copybooks --strict src/*.cbl</pre></div>
+      <p>It exits with 1 when it finds an error, so it can guard a build. <code>--strict</code> counts warnings too.</p>
+      <p>It doesn't evaluate <code>STRING</code>, tell table elements apart, or follow a <code>CALL</code> into another file. The <a href="https://github.com/cobolverse/cobredef#limits">limits</a> are listed.</p></div>
+  </div>
+</section>
+</main>
+<footer class="end"><div class="wrap">
+  <p>Part of <a href="https://cobolverse.github.io/">cobolverse</a>, and built on <a href="https://cobolverse.github.io/cobfront/">cobfront</a>. <span class="dim">Built from <a data-commit></a>.</span></p>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

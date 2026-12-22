@@ -1,0 +1,26 @@
+[package]
+name = "cobredef-web"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "cobredef for the browser: the page on GitHub Pages"
+license = "MIT"
+
+# Not part of the cobredef package: built only by site/build.py.
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+cobredef = { path = "../.." }
+cobfront = { git = "https://github.com/cobolverse/cobfront", default-features = false, rev = "7a55874" }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
