@@ -7,26 +7,27 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: cargo test --release
-      - run: cargo clippy --release -- -D warnings
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
+    with:
+      name: test
+      run: |
+        cargo test --release
+        cargo clippy --release -- -D warnings
 
   # Run 200 crustsmith programs with every checked read instrumented
   # (IF NOT x NUMERIC ...) under GnuCOBOL: no read may go bad unflagged.
   crustsmith:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo apt-get install -y -q gnucobol
-      - run: cobc --version | head -1
-      - run: cargo build --release
-      - run: git clone --depth 1 https://github.com/cobolverse/crustsmith /tmp/crustsmith
-      - run: cargo build --release --manifest-path /tmp/crustsmith/Cargo.toml
-      - name: ground truth (ourobol's narrow mix, seeds 1-200)
-        run: |
-          mkdir -p /tmp/progs
-          /tmp/crustsmith/target/release/crustsmith --seed 1 --programs 200 --outdir /tmp/progs \
-            --no-files --no-sort --no-binary --no-conditions --no-calls --no-class-names > /dev/null
-          python3 -I tools/ground-truth.py --cobredef "$PWD/target/release/cobredef" --fail-on-missed /tmp/progs/*.cbl | tee -a "$GITHUB_STEP_SUMMARY"
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
+    with:
+      name: crustsmith
+      gnucobol: true
+      tools: crustsmith
+      tools-dir: /tmp
+      tools-build: crustsmith
+      run: |
+        cargo build --release
+        mkdir -p /tmp/progs
+        # ground truth (ourobol's narrow mix, seeds 1-200)
+        /tmp/crustsmith/target/release/crustsmith --seed 1 --programs 200 --outdir /tmp/progs \
+          --no-files --no-sort --no-binary --no-conditions --no-calls --no-class-names > /dev/null
+        python3 -I tools/ground-truth.py --cobredef "$PWD/target/release/cobredef" --fail-on-missed /tmp/progs/*.cbl | tee -a "$GITHUB_STEP_SUMMARY"
