@@ -8,4 +8,4 @@ repository = "https://github.com/cobolverse/cobredef"
 keywords = ["cobol", "redefines", "lint", "static-analysis"]
 
 [dependencies]
-cobfront = { git = "https://github.com/cobolverse/cobfront", rev = "7a55874", default-features = false }
+cobfront = { git = "https://github.com/cobolverse/cobfront", rev = "a00c5be3c95c392696cd5bad070a9ee772aa3580", default-features = false }

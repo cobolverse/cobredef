@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "cobfront"
 version = "0.1.0"
-source = "git+https://github.com/cobolverse/cobfront?rev=7a55874#7a5587477a107ebdf71829153ea640938a4b4e45"
+source = "git+https://github.com/cobolverse/cobfront?rev=a00c5be3c95c392696cd5bad070a9ee772aa3580#a00c5be3c95c392696cd5bad070a9ee772aa3580"
 
 [[package]]
 name = "cobredef"
